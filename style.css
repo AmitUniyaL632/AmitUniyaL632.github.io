@@ -139,7 +139,7 @@ footer .mail{display:inline-block;font:700 clamp(1.45rem,5vw,3.2rem)/1.1 "Bricol
 footer :focus-visible{outline-color:var(--night)}
 .links{display:flex;flex-wrap:wrap;gap:.5rem 1.8rem;font-weight:700;margin-top:1.5rem}
 
-@media(max-width:1000px){.read{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:1180px){.read{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:760px){
   .work,.cols,.about{grid-template-columns:1fr}
   .about img{max-width:220px}
