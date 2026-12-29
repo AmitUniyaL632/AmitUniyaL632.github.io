@@ -29,6 +29,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 1.5rem}
 .lede{font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.45;max-width:36ch;margin:1.3rem 0 1.6rem}
 .btns{display:flex;flex-wrap:wrap;gap:.75rem}
 .btn{padding:.75rem 1.4rem;border-radius:99px;text-decoration:none;font-weight:700;border:2px solid #fff}
+button.btn{font:700 1em/1.6 Figtree,system-ui,sans-serif;background:none;color:#fff;cursor:pointer}
 .btn.main{background:var(--sun);border-color:var(--sun);color:var(--night)}
 .taps{position:absolute;inset:0;pointer-events:none;font-weight:600;font-size:1rem}
 .busline{position:absolute;bottom:38px;height:2px;background:#ffffffb3}
@@ -135,7 +136,10 @@ section{padding:clamp(4rem,9vw,7rem) 0}
 .side ul:last-child{margin-bottom:0}
 
 footer{background:var(--sun);color:var(--night);padding:clamp(3.5rem,8vw,6rem) 0}
-footer .mail{display:inline-block;font:700 clamp(1.45rem,5vw,3.2rem)/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:1.2rem 0;overflow-wrap:anywhere}
+.reach{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.6rem 0}
+.reach>*{display:inline-flex;align-items:center;gap:.7rem;padding:.8rem 1.5rem;border:2px solid var(--night);border-radius:99px;font:700 1.15rem Figtree,system-ui,sans-serif;text-decoration:none;color:var(--night);background:none;cursor:pointer}
+.reach .mail{background:var(--night);color:#fff}
+.reach svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 footer :focus-visible{outline-color:var(--night)}
 .links{display:flex;flex-wrap:wrap;gap:.5rem 1.8rem;font-weight:700;margin-top:1.5rem}
 

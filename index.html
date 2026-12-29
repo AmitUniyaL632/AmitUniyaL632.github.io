@@ -22,7 +22,7 @@
   <div class="wrap intro">
     <h1>Amit Uniyal</h1>
     <p class="lede">I design the control that keeps solar and hydrogen microgrids in balance. PhD researcher, IIT Roorkee.</p>
-    <div class="btns"><a class="btn main" href="#research">See my research</a><a class="btn" href="mailto:amit_u@hre.iitr.ac.in">Email me</a></div>
+    <div class="btns"><a class="btn main" href="#research">See my research</a><button class="btn mail" type="button"><span>Email me</span></button></div>
   </div>
 
   <div class="taps" id="taps" aria-hidden="true"><div class="busline"></div>
@@ -154,9 +154,9 @@
 
 <footer id="contact"><div class="wrap">
   <h2>Working on microgrids too?</h2>
-  <a class="mail" href="mailto:amit_u@hre.iitr.ac.in">amit_u@hre.iitr.ac.in</a>
+  <div class="reach"><button class="mail" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg><span aria-live="polite">Email me</span></button><a href="https://www.linkedin.com/in/amit-uniyal-a45486138"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg>Message me on LinkedIn</a></div>
   <p>Department of Hydro and Renewable Energy, IIT Roorkee, Roorkee 247667, Uttarakhand, India</p>
-  <div class="links"><a href="https://scholar.google.com/citations?user=VfRnrDYAAAAJ&amp;hl=en">Google Scholar</a><a href="https://orcid.org/0009-0008-0581-1319">ORCID</a><a href="https://github.com/AmitUniyaL632">GitHub</a><a href="https://www.linkedin.com/in/amit-uniyal-a45486138">LinkedIn</a></div>
+  <div class="links"><a href="https://scholar.google.com/citations?user=VfRnrDYAAAAJ&amp;hl=en">Google Scholar</a><a href="https://orcid.org/0009-0008-0581-1319">ORCID</a><a href="https://github.com/AmitUniyaL632">GitHub</a></div>
 </div></footer>
 
 <script>
@@ -269,5 +269,6 @@ ready.then(() => { if (playing) setPlaying(true); });
 
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { $('race').classList.add('go'); o.disconnect(); } }, { threshold: 0.6 }).observe($('race'));
 </script>
+<script src="contact.js"></script>
 </body>
 </html>
