@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amit Uniyal | DC microgrid control, IIT Roorkee</title>
+<meta name="description" content="Amit Uniyal, PhD researcher at IIT Roorkee, works on machine learning assisted model predictive control for DC microgrids.">
+<meta name="theme-color" content="#07181d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a5673'/><circle cx='16' cy='13' r='6' fill='%23ffc94d'/><path d='M4 24h24' stroke='white' stroke-width='3'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="hero" id="hero">
+<div class="stage" id="stage">
+  <picture><source media="(max-width:760px)" srcset="scene/tall-06.webp"><img class="shot" src="scene/wide-06.webp" alt="Computer-generated view of a microgrid below snowy mountains, with solar panels, a battery bank, an electrolyser, hydrogen tanks, a fuel cell and a building"></picture>
+  <div id="frames"></div><div class="shade"></div>
+  <header class="wrap"><a href="#hero">Amit Uniyal</a>
+    <nav aria-label="Main"><a href="#research">Research</a><a href="#path">Experience</a><a href="projects.html">Projects</a><a href="#contact">Contact</a></nav></header>
+  <div class="wrap intro">
+    <h1>Amit Uniyal</h1>
+    <p class="lede">I design the control that keeps solar and hydrogen microgrids in balance. PhD researcher, IIT Roorkee.</p>
+    <div class="btns"><a class="btn main" href="#research">See my research</a><a class="btn" href="mailto:amit_u@hre.iitr.ac.in">Email me</a></div>
+  </div>
+
+  <div class="taps" id="taps" aria-hidden="true"><div class="busline"></div>
+    <div class="tap" id="f-pv" style="--c:var(--sun)"><i></i><b>Solar</b></div>
+    <div class="tap" id="f-bat" style="--c:var(--bat)"><i></i><b>Battery</b></div>
+    <div class="tap up" id="f-el" style="--c:var(--h2)"><i></i><b>Electrolyser</b></div>
+    <div class="tap" id="f-h2" style="--c:#fff"><b>Hydrogen</b></div>
+    <div class="tap" id="f-fc" style="--c:var(--fc)"><i></i><b>Fuel cell</b></div>
+    <div class="tap up" id="f-ld" style="--c:var(--load)"><i></i><b>Load</b></div>
+  </div>
+</div>
+
+  <div class="panel"><div class="wrap">
+    <div class="dial"><button id="play" type="button">Pause</button><input type="range" id="time" min="0" max="24" step="0.1" value="9" aria-label="Time of day"><output id="clock" class="num"></output></div>
+    <dl class="read num">
+      <div style="--c:var(--sun)"><dt>Solar</dt><dd id="r-pv"></dd></div>
+      <div style="--c:var(--load)"><dt>Load</dt><dd id="r-ld"></dd></div>
+      <div style="--c:var(--bat)"><dt id="t-bat">Battery</dt><dd id="r-bat"></dd></div>
+      <div style="--c:var(--bat)"><dt>Battery level</dt><dd id="r-soc"></dd></div>
+      <div style="--c:var(--h2)"><dt>To hydrogen</dt><dd id="r-el"></dd></div>
+      <div style="--c:var(--fc)"><dt>Fuel cell</dt><dd id="r-fc"></dd></div>
+      <div style="--c:#8fb4ba"><dt>Tank level</dt><dd id="r-h2"></dd></div>
+      <div style="--c:#fff"><dt>DC bus</dt><dd>400 V</dd></div>
+    </dl>
+    <p class="say" id="say"></p>
+    <p class="tiny">A computer-generated scene of a simplified, loss-free day with made-up ratings and an ideal 400 V bus. It shows the idea, not a real site or results from my papers.</p>
+  </div></div>
+</div>
+
+<main>
+<section><div class="wrap about">
+  <img src="photo.jpg" width="283" height="320" alt="Portrait of Amit Uniyal">
+  <div>
+    <p class="big">The sun sets, clouds pass and demand jumps. A microgrid has to stay steady through all of it.</p>
+    <p>I’m a PhD researcher in the Department of Hydro and Renewable Energy at IIT Roorkee. My topic is machine learning assisted model predictive control for energy management in multi-sourced DC microgrids.</p>
+    <p>Before the PhD, I taught at engineering colleges in Uttarakhand for nearly five years.</p>
+  </div>
+</div></section>
+
+<section id="research"><div class="wrap">
+  <h2>Research</h2>
+  <article class="work">
+    <div>
+      <p class="tag">Journal article, accepted Dec 2026</p>
+      <h3>Coordinated Distributed Model Predictive Control of a PV Battery Hydrogen DC Microgrid for Voltage Regulation and Energy Dispatch</h3>
+      <p class="soft">A. Uniyal, R. Lamba, F. Montero. Energies (MDPI).</p>
+      <p>Coordinated control for a DC microgrid that combines solar, a battery and hydrogen. It takes on two jobs together: holding the bus voltage steady and deciding how energy is dispatched.</p>
+      <p class="soft">Open access journal. Impact Factor 3.9, CiteScore 8.3.</p>
+    </div>
+    <svg class="coord" viewBox="0 0 480 270" role="img" aria-label="Solar, battery and hydrogen units on one DC bus, linked by coordinated control">
+      <path d="M80 70V34H400V70M240 34V70" stroke="#ffc94d" stroke-width="3" stroke-dasharray="7 7"/>
+      <path d="M80 170V222M240 170V222M400 170V222" stroke="#7fdcff" stroke-width="4"/>
+      <g fill="#12333a" stroke="#7fdcff" stroke-width="2"><rect x="15" y="70" width="130" height="100" rx="14"/><rect x="175" y="70" width="130" height="100" rx="14"/><rect x="335" y="70" width="130" height="100" rx="14"/></g>
+      <g stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M62 88H106L98 124H54ZM84 88L76 124M58 106H102"/><path d="M214 92H262V122H214ZM268 101V113M224 101V113M234 101V113M244 101V113"/><path d="M400 84C414 102 418 110 418 114A18 18 0 0 1 382 114C382 110 386 102 400 84Z"/></g>
+      <path d="M15 225H465" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      <g class="lab"><text x="240" y="20">Coordinated control</text><text x="80" y="156">Solar</text><text x="240" y="156">Battery</text><text x="400" y="156">Hydrogen</text><text x="240" y="260">DC bus</text></g>
+    </svg>
+  </article>
+  <article class="work">
+    <div>
+      <h3>Droop-Augmented Distributed Model Predictive Control for PV-Hydrogen DC Microgrid</h3>
+      <p class="soft">A. Uniyal, R. Lamba. IEEE SEFET 2026.</p>
+      <p>Three local controllers share the work of one central controller, for a system with solar, an alkaline electrolyser and a PEM fuel cell. In MATLAB simulation, the bus voltage stayed near its reference with only small differences from the centralised version.</p>
+      <a href="https://doi.org/10.1109/SEFET69291.2026.11687391">Read the 2026 paper</a>
+    </div>
+    <div id="race">
+      <p class="huge">22×</p><p>faster to compute, approximately</p>
+      <div class="race num"><span>Centralised control <b>231.38 s</b></span><i></i><span>Distributed control <b>10.43 s</b></span><i class="win"></i></div>
+    </div>
+  </article>
+  <article class="work">
+    <div>
+      <h3>Short-term multivariate prediction for solar irradiance and wind speed for Roorkee, India</h3>
+      <p class="soft">A. Uniyal, R. Lamba, P. Sharma. IEEE SEFET 2025.</p>
+      <p>We trained random forest, extreme gradient boosting and multi-layer perceptron models on historical data from Roorkee. Gradient boosting had the lowest error on both targets.</p>
+      <a href="https://doi.org/10.1109/SEFET65155.2025.11255231">Read the 2025 paper</a>
+    </div>
+    <div class="scores num">
+      <div><p class="huge">0.996</p><p>R² for solar irradiance<br><span class="soft">RMSE 7.20 W/m²</span></p></div>
+      <div><p class="huge">0.975</p><p>R² for wind speed<br><span class="soft">RMSE 0.16 m/s</span></p></div>
+    </div>
+  </article>
+  <article class="work">
+    <div>
+      <h3>Accepted for publication at IEEE conference PEDES 2026</h3>
+      <p class="soft">IIT Guwahati</p>
+      <ul class="papers">
+        <li>Optimal day ahead energy management system for a grid-tied residential microgrid<br><span class="soft">A. Uniyal, R. Lamba</span></li>
+        <li>Decarbonising residential buildings through BIPV and air-source heat pump integration<br><span class="soft">K. Mehta, A. Uniyal, R. Lamba</span></li>
+      </ul>
+    </div>
+    <div class="award">
+      <p class="soft">Award</p>
+      <h3>IEEE IAS Student Travel Award</h3>
+      <p>SEFET 2026, VNIT Nagpur</p>
+    </div>
+  </article>
+  <article class="work">
+    <div>
+      <h3>Rolling-horizon microgrid scheduler</h3>
+      <p class="soft">Open code, MATLAB, 2026.</p>
+      <p>When should a microgrid with solar and a battery buy, sell, store or shed load? This code plans up to 24 hours ahead as a linear programme, applies the first half hour, then plans again. It follows a published two-stage linear programming approach.</p>
+      <a href="https://github.com/AmitUniyaL632/scheduling_MPC">View the scheduler code</a>
+    </div>
+    <div>
+      <div class="strip" role="img" aria-label="A 24-hour planning window moving across a 48-hour simulation"><div class="win24"></div></div>
+      <div class="key"><span style="--c:var(--sun)">Applied now</span><span style="--c:var(--h2)">24 h plan</span><span style="--c:#3a6a72">48 h simulation</span></div>
+    </div>
+  </article>
+</div></section>
+
+<section id="path"><div class="wrap cols">
+  <div>
+    <h2>Experience and education</h2>
+    <ol class="path">
+      <li><span class="soft">2024 to present</span><h3>PhD researcher</h3><p>IIT Roorkee</p></li>
+      <li><span class="soft">Jul 2023 to Jun 2024</span><h3>Assistant Professor</h3><p>Tula’s Institute, Dehradun</p></li>
+      <li><span class="soft">Aug 2019 to Jun 2023</span><h3>Assistant Professor (contract)</h3><p>THDC Institute of Hydropower Engineering and Technology, Tehri Garhwal</p><p class="soft">Guided B.Tech projects on electric bike design and a dual-axis solar tracker.</p></li>
+      <li><span class="soft">2017 to 2019</span><h3>M.Tech</h3><p>DIT University, Dehradun</p><p class="soft">Project: mitigation of harmonics in a standalone photovoltaic residential microgrid.</p></li>
+      <li><span class="soft">2012 to 2016</span><h3>B.Tech, Electrical Engineering</h3><p>THDC Institute of Hydropower Engineering and Technology, Tehri Garhwal</p><p class="soft">Project: microcontroller-based speed control of an induction motor.</p></li>
+    </ol>
+  </div>
+  <div class="side">
+    <h3>Interests</h3><ul><li>Microgrid energy management</li><li>Advanced control systems</li><li>AI and machine learning for energy</li><li>Solar, batteries, fuel cells and hydrogen</li><li>Renewable system modelling and optimisation</li></ul>
+    <h3>Tools</h3><ul><li>MATLAB and Simulink</li><li>Simscape</li><li>Python</li><li>Octave</li></ul>
+  </div>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <h2>Working on microgrids too?</h2>
+  <a class="mail" href="mailto:amit_u@hre.iitr.ac.in">amit_u@hre.iitr.ac.in</a>
+  <p>Department of Hydro and Renewable Energy, IIT Roorkee, Roorkee 247667, Uttarakhand, India</p>
+  <div class="links"><a href="https://scholar.google.com/citations?user=VfRnrDYAAAAJ&amp;hl=en">Google Scholar</a><a href="https://orcid.org/0009-0008-0581-1319">ORCID</a><a href="https://github.com/AmitUniyaL632">GitHub</a><a href="https://www.linkedin.com/in/amit-uniyal-a45486138">LinkedIn</a></div>
+</div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const bump = (h, at, w) => Math.exp(-(((h - at) / w) ** 2));
+const sunUp = h => Math.max(0, Math.sin(Math.PI * (h - 6) / 12));
+const load = h => 2.2 + 1.5 * bump(h, 8, 1.5) + 3 * bump(h, 20, 2.2);
+
+// Size the solar array so one day's sun exactly covers one day's demand.
+const DT = 0.1, steps = Array.from({ length: 240 }, (_, i) => i * DT);
+const total = f => steps.reduce((s, h) => s + f(h), 0);
+const peak = total(load) / total(sunUp);
+
+// The battery acts first, up to 3 kW and 10 kWh; hydrogen covers the rest, so the bus can stay at 400 V.
+const CELL = 10, RATE = 3;
+let soc = 0, day;
+for (let pass = 0; pass < 3; pass++) { // repeat until the battery ends the day where it began
+  let h2 = 0;
+  day = steps.map(h => {
+    const pv = peak * sunUp(h), ld = load(h), net = pv - ld;
+    const bat = Math.max(-RATE, -soc / DT, Math.min(RATE, (CELL - soc) / DT, net)); // + charging, - discharging
+    const row = { pv, ld, bat, el: Math.max(net - bat, 0), fc: Math.max(bat - net, 0), soc, h2 };
+    soc += bat * DT;
+    h2 += (row.el - row.fc) * DT;
+    return row;
+  });
+  day.end = { soc, h2 };
+}
+const lo = Math.min(...day.map(d => d.h2)), hi = Math.max(...day.map(d => d.h2));
+console.assert(day.every(d => Math.abs(d.pv + d.fc - d.ld - d.bat - d.el) < 1e-9 && d.soc > -1e-9 && d.soc < CELL + 1e-9), 'power must balance within battery limits');
+console.assert(Math.abs(day.end.soc - day[0].soc) < 1e-6 && Math.abs(day.end.h2) < 1e-6, 'both stores must end the day where they began');
+
+// Rendered frames of the day; the night frame is used before dawn and after dusk.
+const FRAMES = [[5, 13], [5.8, 0], [6.15, 1], [6.7, 2], [7.5, 3], [8.7, 4], [10.3, 5], [12, 6], [13.7, 7], [15.3, 8], [16.5, 9], [17.3, 10], [17.85, 11], [18.2, 12], [19, 13]];
+const phone = matchMedia('(max-width:760px)');
+let shots = [];
+function loadFrames() {
+  shots = FRAMES.map(([, n]) => Object.assign(new Image(), { className: 'shot', alt: '', src: `scene/${phone.matches ? 'tall' : 'wide'}-${String(n).padStart(2, '0')}.webp` }));
+  $('frames').replaceChildren(...shots);
+  return Promise.allSettled(shots.map(s => s.decode()));
+}
+function showScene(h) {
+  let k = FRAMES.findIndex(f => f[0] > h) - 1;
+  if (k < 0) k = 0; // night: the first and last frames are the same picture
+  const t = Math.min(1, Math.max(0, (h - FRAMES[k][0]) / (FRAMES[k + 1][0] - FRAMES[k][0])));
+  shots.forEach((s, i) => { s.style.opacity = i === k ? 1 : i === k + 1 && h < 19 ? t : 0; });
+}
+
+// Pin the labels to the equipment, using the same camera the frames were rendered with.
+const CAM = () => phone.matches ? { half: 0.66, below: 0.48, aspect: 0.5 } : { half: 0.70, below: 0.32, aspect: 1760 / 1120 };
+const SPOTS = { pv: [-18.5, 33], bat: [-10.3, 43.8], el: [-3, 43.8], h2: [5.2, 43.8], fc: [13.1, 43.8], ld: [24, 46.5] }; // metres: across, away
+function pin() {
+  const { half, below, aspect } = CAM(), W = $('stage').clientWidth, H = $('stage').clientHeight;
+  const w = Math.max(W, H * aspect), scale = w / (2 * half), xs = [];
+  for (const [id, [x, z]] of Object.entries(SPOTS)) {
+    const left = W / 2 + x / z * scale;
+    xs.push(left);
+    $('f-' + id).style.left = left + 'px';
+    $('f-' + id).style.height = Math.max(8, (below - 8.5 / z) * scale - (phone.matches ? 56 : 40)) + 'px';
+  }
+  const bus = document.querySelector('.busline').style;
+  bus.left = xs[0] + 'px';
+  bus.width = xs.at(-1) - xs[0] + 'px';
+}
+
+function draw(h) {
+  const d = day[Math.round(h / DT) % 240], charging = d.bat > 0;
+  showScene(h);
+  $('r-h2').textContent = Math.round(10 + 85 * (d.h2 - lo) / (hi - lo)) + '%';
+  $('r-soc').textContent = Math.round(10 + 80 * d.soc / CELL) + '%';
+  $('t-bat').textContent = Math.abs(d.bat) < 0.05 ? 'Battery idle' : charging ? 'Battery charging' : 'Battery supplying';
+  $('f-bat').classList.toggle('up', charging);
+  for (const [id, kw] of Object.entries({ pv: d.pv, ld: d.ld, bat: Math.abs(d.bat), el: d.el, fc: d.fc })) {
+    $('r-' + id).textContent = kw.toFixed(1) + ' kW';
+    $('f-' + id).classList.toggle('on', kw >= 0.05);
+  }
+  const m = Math.round(h * 60) % 1440, clock = [Math.floor(m / 60), m % 60].map(x => String(x).padStart(2, '0')).join(':');
+  $('clock').textContent = clock;
+  const on = x => Math.abs(x) >= 0.05;
+  $('say').textContent = charging && on(d.bat) ? (on(d.el) ? 'Solar has power to spare. It charges the battery, and the electrolyser stores the rest as hydrogen.' : 'Solar has power to spare, and the battery takes it first.')
+    : on(d.el) ? 'The battery has reached its charge limit, so the electrolyser stores the spare solar power as hydrogen.'
+    : on(d.bat) ? (on(d.fc) ? 'Demand is above solar. The battery and the fuel cell share the gap.' : 'Demand is just above solar, and the battery covers the gap.')
+    : on(d.fc) ? 'The battery has done its share, so the fuel cell runs on stored hydrogen.' : 'Solar and demand are in balance.';
+  $('time').setAttribute('aria-valuetext', clock + '. ' + $('say').textContent);
+}
+
+let hour = 9, last = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(now) {
+  if (!playing) return;
+  hour = (hour + Math.min(now - last, 100) / 1500) % 24; // one day in 36 seconds
+  last = now;
+  $('time').value = hour;
+  draw(hour);
+  requestAnimationFrame(tick);
+}
+function setPlaying(on) {
+  playing = on;
+  $('play').textContent = on ? 'Pause' : 'Play';
+  if (on) { last = performance.now(); requestAnimationFrame(tick); }
+}
+$('play').onclick = () => setPlaying(!playing);
+$('time').oninput = () => { setPlaying(false); hour = +$('time').value; draw(hour); };
+pin();
+addEventListener('resize', pin);
+phone.onchange = () => { loadFrames(); pin(); draw(hour); };
+const ready = loadFrames();
+draw(hour);
+$('play').textContent = playing ? 'Pause' : 'Play';
+ready.then(() => { if (playing) setPlaying(true); });
+
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { $('race').classList.add('go'); o.disconnect(); } }, { threshold: 0.6 }).observe($('race'));
+</script>
+</body>
+</html>

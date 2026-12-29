@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Amit Uniyal</title>
+<meta name="description" content="A side project by Amit Uniyal: a Telegram bot that writes Hindi one-liners with a local language model.">
+<meta name="theme-color" content="#07181d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a5673'/><circle cx='16' cy='13' r='6' fill='%23ffc94d'/><path d='M4 24h24' stroke='white' stroke-width='3'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="hero"><header class="wrap bar"><a href="./">Amit Uniyal</a>
+  <nav aria-label="Main"><a href="./#research">Research</a><a href="./#path">Experience</a><a href="projects.html" aria-current="page">Projects</a><a href="#contact">Contact</a></nav></header></div>
+
+<main>
+<section id="bot"><div class="wrap botgrid">
+  <div class="bottext">
+    <p class="soft">Side project</p>
+    <h1>A Hindi AI bot on a local model</h1>
+    <p>A Telegram bot that writes funny, filmy Hindi one-liners. The language model runs on a local machine, so the writing needs no paid AI service. I built it in n8n with Ollama and Llama 3.</p>
+    <button class="run" id="run" type="button">Run the workflow</button><a class="more" href="https://github.com/AmitUniyaL632/n8n-hindi-ai-bot">View it on GitHub</a>
+  </div>
+  <figure class="chat"><div><header>Hindi AI bot</header><div class="msgs" id="msgs" role="log" lang="hi"></div></div>
+    <figcaption>Example lines written for this page, not saved bot output.</figcaption></figure>
+  <ol class="canvas" id="canvas">
+    <li class="node" id="n-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Schedule</b>Every 3 hours, 9:00 to 18:00</li>
+    <li class="node" id="n-agent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg><b>AI agent</b>Asks for one new Hindi line</li>
+    <li class="node" id="n-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><b>Chat list</b>Loads the people to message</li>
+    <li class="node" id="n-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg><b>Access check</b>Is this chat approved?</li>
+    <li class="node" id="n-send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2.500L18 7l-6.500 8 6.500 4z"/><path d="M9 13.500V20l2.700-3.200"/></svg><b>Telegram</b>Approved: sends the line</li>
+    <li class="node" id="n-model"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 2v4M14 2v4M10 18v4M14 18v4M2 10h4M2 14h4M18 10h4M18 14h4"/></svg><b>Llama 3 on Ollama</b>Writes it on a local machine</li>
+    <li class="node off" id="n-deny"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg><b>Turned away</b>Not approved: gets a joke warning instead</li>
+  </ol>
+</div></section>
+
+</main>
+
+<footer id="contact"><div class="wrap">
+  <h2>Get in touch</h2>
+  <a class="mail" href="mailto:amit_u@hre.iitr.ac.in">amit_u@hre.iitr.ac.in</a>
+  <p>Department of Hydro and Renewable Energy, IIT Roorkee, Roorkee 247667, Uttarakhand, India</p>
+  <div class="links"><a href="https://scholar.google.com/citations?user=VfRnrDYAAAAJ&amp;hl=en">Google Scholar</a><a href="https://orcid.org/0009-0008-0581-1319">ORCID</a><a href="https://github.com/AmitUniyaL632">GitHub</a><a href="https://www.linkedin.com/in/amit-uniyal-a45486138">LinkedIn</a></div>
+</div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+// The bot's workflow, node by node as in its n8n file. Links are drawn between wherever the layout puts the nodes.
+const LINKS = [['time', 'agent'], ['model', 'agent'], ['agent', 'list'], ['list', 'check'], ['check', 'send'], ['check', 'deny', 'no']];
+const LINES = [['9:00', 'तुम वाई-फ़ाई हो क्या? पास आते ही दिल कनेक्ट हो जाता है।'], ['12:00', 'तुम्हारी मुस्कान देखकर तो सूरज भी छुट्टी माँग लेता है।'], ['15:00', 'मेरा दिल बैटरी है, और तुम उसका इकलौता चार्जर।'], ['18:00', 'फ़िल्म मेरी है, पर हर सीन में बस तुम हो।']];
+const wires = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+wires.setAttribute('class', 'wires');
+wires.setAttribute('aria-hidden', 'true');
+wires.innerHTML = LINKS.map(([a, b, no]) => `<path class="${no || ''}"/><path class="pulse" id="w-${a}-${b}" pathLength="1"/>`).join('');
+$('canvas').append(wires);
+function wire() {
+  LINKS.forEach(([a, b], i) => {
+    const [p, q] = [a, b].map(n => { const e = $('n-' + n); return { x: e.offsetLeft + e.offsetWidth / 2, y: e.offsetTop + e.offsetHeight / 2, w: e.offsetWidth / 2, h: e.offsetHeight / 2 }; });
+    const dx = Math.sign(q.x - p.x), dy = Math.sign(q.y - p.y), across = Math.abs(q.x - p.x) > Math.abs(q.y - p.y);
+    const d = across ? `M${p.x + dx * p.w} ${p.y}L${q.x - dx * q.w} ${p.y}` : `M${p.x} ${p.y + dy * p.h}L${p.x} ${q.y - dy * q.h}`;
+    wires.children[2 * i].setAttribute('d', d);
+    wires.children[2 * i + 1].setAttribute('d', d);
+  });
+}
+new ResizeObserver(wire).observe($('canvas'));
+
+let runs = 0;
+const wait = ms => new Promise(done => setTimeout(done, ms));
+async function runBot() {
+  $('run').disabled = true;
+  const [at, line] = LINES[runs++ % LINES.length];
+  for (const step of ['time', 'time-agent', 'agent', 'model', 'model-agent', 'agent', 'agent-list', 'list', 'list-check', 'check', 'check-send', 'send']) {
+    const link = step.includes('-'), el = $((link ? 'w-' : 'n-') + step), on = link ? 'go' : 'live';
+    el.classList.add(on);
+    await wait(step === 'model' ? 1100 : 650);
+    el.classList.remove(on);
+  }
+  const msg = Object.assign(document.createElement('p'), { className: 'msg', textContent: line });
+  msg.append(Object.assign(document.createElement('time'), { textContent: at }));
+  $('msgs').append(msg);
+  $('run').disabled = false;
+}
+$('run').onclick = runBot;
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); if (!runs) runBot(); } }, { threshold: 0.5 }).observe($('canvas'));
+</script>
+</body>
+</html>
